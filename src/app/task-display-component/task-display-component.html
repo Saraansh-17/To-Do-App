@@ -1,0 +1,25 @@
+<div class="wrapper">
+    <div class="head">
+        <h1>To - Do App</h1>
+    </div>
+    <div class="main">
+        <app-task-list-component
+            [taskList]="tasks"
+            (deleteTask)="onDelete($event)"
+            (updateTask)="onUpdate($event)"
+            (toggleComplete)="onToggleComplete($event)">
+        </app-task-list-component>
+
+        @if(isAdd) {
+            <form class="form" (ngSubmit)="onSubmit()">
+                <input type="text" name="taskName" [(ngModel)]="taskName" placeholder="Enter Task" required>
+                <input type="date" name="taskDate" [(ngModel)]="taskDateString">
+                <input class="btn" type="submit" value="Add">
+            </form>
+        }
+    </div>
+    <div class="add">
+        <button *ngIf="isAdd" class="red" (click)="toggle()">-</button>
+        <button *ngIf="!isAdd" class="green" (click)="toggle()">+</button>
+    </div>
+</div>

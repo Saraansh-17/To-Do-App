@@ -1,0 +1,11 @@
+<div class="list">
+    @for (task of taskList; track trackByIndex($index)) {
+        <app-task-component
+            [task]="task"
+            [index]="$index"
+            (delete)="deleteTask.emit($event)"
+            (update)="updateTask.emit($event)"
+            (toggleComplete)="toggleComplete.emit($event)">
+        </app-task-component>
+    }
+</div>

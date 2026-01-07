@@ -1,0 +1,34 @@
+<div class="task">
+	<div class="left">
+		<input type="checkbox" [checked]="task?.completed" (change)="onToggle()" />
+	</div>
+	<div class="middle">
+		@if(!editMode) {
+			<div class="display">
+				<div class="name">{{ task?.name }}</div>
+				<div class="date">{{ task?.date }}</div>
+			</div>
+		}
+
+		@if(editMode) {
+			<div class="edit">
+				<input [(ngModel)]="editName" placeholder="Task name" />
+				<input type="date" [(ngModel)]="editDate" />
+			</div>
+		}
+	</div>
+
+	<div class="right">
+		@if(!editMode) {
+			<button class="editbtn" (click)="startEdit()">Edit</button>
+            <button class="del" (click)="onDelete()">Delete</button>
+		}
+		@if(editMode) {
+			<button class="save" (click)="save()">Save</button>
+		}
+		@if(editMode) {
+			<button class="del" (click)="cancel()">Cancel</button>
+		}
+		
+	</div>
+</div>
